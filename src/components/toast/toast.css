@@ -1,0 +1,154 @@
+/* ============================================================
+   Toast Notification — Plain CSS (no Tailwind dependency)
+   ============================================================ */
+
+:root {
+  --color-toast-success-bg: rgba(17, 68, 49, 0.96);
+  --color-toast-success-border: rgba(74, 222, 128, 0.5);
+  --color-toast-success-text: #e7fff2;
+  --color-toast-success-icon: #4ade80;
+
+  --color-toast-info-bg: rgba(17, 44, 81, 0.96);
+  --color-toast-info-border: rgba(59, 130, 246, 0.5);
+  --color-toast-info-text: #e7f2ff;
+  --color-toast-info-icon: #60a5fa;
+
+  --color-toast-warning-bg: rgba(82, 55, 13, 0.96);
+  --color-toast-warning-border: rgba(251, 191, 36, 0.5);
+  --color-toast-warning-text: #fff5dc;
+  --color-toast-warning-icon: #fbbf24;
+
+  --color-toast-error-bg: rgba(86, 20, 20, 0.96);
+  --color-toast-error-border: rgba(248, 113, 113, 0.5);
+  --color-toast-error-text: #ffe9e9;
+  --color-toast-error-icon: #f87171;
+
+  --color-toast-question-bg: rgba(50, 34, 95, 0.96);
+  --color-toast-question-border: rgba(167, 139, 250, 0.5);
+  --color-toast-question-text: #f2ebff;
+  --color-toast-question-icon: #a78bfa;
+
+  /* --shadow-toast: 0 10px 24px rgba(0, 0, 0, 0.28); */
+}
+
+/* ---------- Enter / Leave animations ---------- */
+
+.toast-notification-enter {
+  opacity: 1;
+}
+
+.toast-notification-enter-animated {
+  opacity: 0;
+  animation: toast-notification-fade-in 160ms ease-in forwards;
+}
+
+.toast-notification-leave {
+  animation: toast-notification-fade-out 160ms ease-in forwards;
+}
+
+.toast-notification-pop-leave {
+  animation: toast-notification-pop-out 190ms cubic-bezier(0.2, 0.75, 0.2, 1) forwards;
+}
+
+.toast-notification-leave-absolute {
+  position: absolute;
+}
+
+@keyframes toast-notification-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes toast-notification-fade-out {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+@keyframes toast-notification-pop-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.94);
+    filter: blur(0.4px);
+  }
+}
+
+/* ---------- Layout helpers used inside <article> ---------- */
+
+/* replaces: flex items-start gap-3 */
+.toast-notification__body {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;          /* gap-3 = 0.75rem = 12px */
+}
+
+/* replaces: mt-0.5 shrink-0  (icon wrapper) */
+.toast-notification__icon {
+  margin-top: 2px;    /* mt-0.5 = 0.125rem ≈ 2px */
+  flex-shrink: 0;
+}
+
+/* replaces: flex-1 min-w-0  (text column) */
+.toast-notification__content {
+  flex: 1 1 0%;
+  min-width: 0;
+}
+
+/* replaces: font-semibold leading-5 truncate  (title) */
+.toast-notification__title {
+  font-weight: 600;
+  line-height: 1.25rem; /* leading-5 */
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* replaces: mt-1 leading-5 opacity-95  (message body) */
+.toast-notification__message {
+  margin-top: 4px;    /* mt-1 = 0.25rem */
+  line-height: 1.25rem;
+  opacity: 0.95;
+}
+
+/* replaces: flex flex-wrap gap-2 mt-3  (action buttons row) */
+.toast-notification__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;           /* gap-2 = 0.5rem */
+  margin-top: 12px;   /* mt-3 = 0.75rem */
+}
+
+/* replaces: text-xs font-semibold hover:opacity-90 transition-opacity px-2.5 py-1  (action button) */
+.toast-notification__action-btn {
+  font-size: 0.75rem; /* text-xs */
+  font-weight: 600;
+  padding: 4px 10px;  /* py-1 px-2.5 */
+  cursor: pointer;
+  transition: opacity 150ms ease;
+}
+.toast-notification__action-btn:hover {
+  opacity: 0.9;
+}
+
+/* replaces: shrink-0 opacity-80 hover:opacity-100 transition-opacity min-w-0 p-0 rounded-sm  (dismiss ×) */
+.toast-notification__dismiss-btn {
+  flex-shrink: 0;
+  opacity: 0.8;
+  min-width: 0;
+  padding: 0;
+  border-radius: 2px; /* rounded-sm */
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 150ms ease;
+}
+.toast-notification__dismiss-btn:hover {
+  opacity: 1;
+}
